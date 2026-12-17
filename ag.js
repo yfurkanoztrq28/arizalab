@@ -93,7 +93,12 @@ async function istekGonder(yontem, yol, veri) {
 async function arizaBildir(lab, cihaz, aciklama) {
   const kimlik = "ariza-" + crypto.randomUUID().replaceAll("-", "").slice(0, 12);
   const kayit = { lab, cihaz, aciklama, durum: "acik", zaman: new Date().toISOString() };
-  await istekGonder("PUT", `${AYAR.DUGUM}/${kimlik}`, kayit);
+  try {
+    await istekGonder("PUT", `${AYAR.DUGUM}/${kimlik}`, kayit);
+  } catch (e) {
+    if (!(e instanceof BulutaUlasilamadi)) throw e;
+    kuyrugaEkle("PUT", `${AYAR.DUGUM}/${kimlik}`, kayit);
+  }
   return kimlik;
 }
 
