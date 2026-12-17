@@ -67,6 +67,7 @@ async function arizaBildir(lab, cihaz, aciklama) {
 }
 
 
+
 async function arizalariListele() {
   return (await istekGonder("GET", AYAR.DUGUM)) || {};
 }
