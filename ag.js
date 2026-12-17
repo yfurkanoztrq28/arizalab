@@ -41,10 +41,14 @@ async function istekGonder(yontem, yol, veri) {
     throw new BulutaUlasilamadi(e.name === "AbortError" ? "zaman aşımı" : "ağ hatası (" + e.message + ")");
   } finally {
     clearTimeout(saat);
+  }
+  if (!cevap.ok) throw new BulutHatasi(`HTTP ${cevap.status}: ${metin}`, cevap.status);
+  return metin ? JSON.parse(metin) : null;
+}
 
 
 
-    // ------------------------------------------------------- B2-B5: CRUD
+// ------------------------------------------------------- B2-B5: CRUD
 async function arizaBildir(lab, cihaz, aciklama) {
   const kayit = { lab, cihaz, aciklama, durum: "acik", zaman: new Date().toISOString() };
   const cevap = await istekGonder("POST", AYAR.DUGUM, kayit);
@@ -61,9 +65,4 @@ async function durumGuncelle(kimlik, durum) {
 
 async function arizaSil(kimlik) {
   await istekGonder("DELETE", `${AYAR.DUGUM}/${kimlik}`);
-}
-
-  }
-  if (!cevap.ok) throw new BulutHatasi(`HTTP ${cevap.status}: ${metin}`, cevap.status);
-  return metin ? JSON.parse(metin) : null;
 }
